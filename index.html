@@ -12,11 +12,20 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "oyebkjel9o");
   </script>
-  
+
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Naimish - Personal Portfolio</title>
+  <meta name="description" content="Naimish Mani B. — engineer, researcher and co-founder of Wayhike Technologies. Machine learning, weather and climate modelling, simulation and product engineering.">
+  <meta property="og:title" content="Naimish Mani B.">
+  <meta property="og:description" content="Engineer, researcher and co-founder. Machine learning, weather and climate modelling, simulation and product engineering.">
+  <meta property="og:image" content="https://naimish.cc/assets/images/Avatar.png">
+
+  <!-- apply the saved light/dark choice before the page paints -->
+  <script>
+    try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+  </script>
 
   <!--
     - favicon
@@ -58,7 +67,7 @@
         <div class="info-content">
           <h1 class="name" title="Naimish Mani B">Naimish Mani B</h1>
 
-          <p class="title">Mechanical Engineer | Climate Enthusiast</p>
+          <p class="title">Mechanical Engineer | Software Developer | Climate Enthusiast</p>
         </div>
 
         <button class="info_more-btn" data-sidebar-btn>
@@ -89,22 +98,6 @@
 
           </li>
 
-          <!--
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+916379XXXXXX" class="contact-link">+91 6379XXXXXX</a>
-            </div>
-
-          </li>
-          -->
-
           <li class="contact-item">
 
             <div class="icon-box">
@@ -114,7 +107,7 @@
             <div class="contact-info">
               <p class="contact-title">Birthday</p>
 
-              <time datetime="1982-06-23">July 8, 2000</time>
+              <time datetime="2000-07-08">July 8, 2000</time>
             </div>
 
           </li>
@@ -137,35 +130,36 @@
 
         <div class="separator"></div>
 
-        
         <ul class="social-list">
-        
+
           <li class="social-item">
-            <a href="https://www.linkedin.com/in/naimish-balaji/" class="social-link">
+            <a href="mailto:naimish240@gmail.com" class="social-link" aria-label="Email naimish240@gmail.com" title="naimish240@gmail.com">
+              <ion-icon name="mail-outline"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="https://www.linkedin.com/in/naimish-balaji/" class="social-link" aria-label="LinkedIn">
               <ion-icon name="logo-linkedin"></ion-icon>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="https://github.com/naimish240/" class="social-link">
+            <a href="https://github.com/naimish240/" class="social-link" aria-label="GitHub">
               <ion-icon name="logo-github"></ion-icon>
             </a>
           </li>
-        <!--
+
           <li class="social-item">
-            <a href="https://www.instagram.com/the_real_naimish/" class="social-link">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
+            <a href="resume/Naimish_Mani_CV.pdf" target="_blank" rel="noopener" class="social-link social-text">CV</a>
           </li>
-          -->
+
 
         </ul>
 
       </div>
 
     </aside>
-
-
 
 
 
@@ -195,11 +189,20 @@
             <button class="navbar-link" data-nav-link>Portfolio</button>
           </li>
 
+          <li class="navbar-item">
+            <a class="navbar-link" href="resume/Naimish_Mani_CV.pdf" target="_blank" rel="noopener">CV</a>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link nav-icon theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Switch theme">
+              <ion-icon name="sunny-outline" class="icon-sun"></ion-icon>
+              <ion-icon name="moon-outline" class="icon-moon"></ion-icon>
+            </button>
+          </li>
+
         </ul>
 
       </nav>
-
-
 
 
 
@@ -215,24 +218,20 @@
 
         <section class="about-text">
           <p>
-            I'm a Mechanical Engineering Graduate with a passion for Machine Learning, Software Development, Computational Sciences, and Astronomy. 
-            I am a passionate programmer and quick learner. I enjoy working on interdisciplinary projects where I can learn about
-            various domains and expand my knowledge. I have also completed the <b>Google Data Analytics Professional</b> Certification and 
-            <b>AWS Developer Associate</b> Certification.
+            I'm a mechanical engineer who builds things at the meeting point of physics, data and software.
+            I co-founded <b>Wayhike Technologies</b>, where I lead engineering on on-device AI products, and I'm
+            Innovations Lead at <b>RSKD Labs</b>, where I work on drone simulation and video analytics.
           </p>
-            I have experience with
-            <li>-> <b>HuggingFace</b>, <b>ChromaDB</b>, and <b>LangChain</b> for running local LLM pipelines</li>
-            <li>-> <b>TensorFlow</b>, <b>Scikit-learn</b>, and <b>cuML</b> for creating machine learning models</li>
-            <li>-> <b>SciPy</b>, <b>NumPy</b>, and <b>SoapySDR</b> for numerical modelling and signal processing.</li>
-            <li>-> <b>SpringBoot</b>, <b>Flask</b> and <b>FastAPI</b> for creating RESTful server side applications</li>
-            <li>-> <b>PostgreSQL</b>, <b>MySQL</b> and <b>MongoDB</b> for database applications</li>
-            <li>-> EC2, SageMaker and S3 on <b>AWS</b> for hosting web servers and training deep learning models</li>
-            <li>-> <b>OpenFOAM</b> for CFD Simulations with <b>ParaView</b> for Post Processing and Inference.</li>
-            <li>-> <b>MATLAB</b> and <b>Simulink</b> for control systems and Mathematical Modelling</li>
-            <li>-> <b>FreeCAD</b>, <b>Creo</b>, and <b>AutoCAD</b> for CAD modelling and <b>ANSYS Mechanical</b> for FEA.</li>
-            <li>-> <b>WxWidgets</b> for <b>Desktop GUI</b> development.</li>
           <p>
-            
+            My research is in the atmosphere: physics-guided deep learning for Indian summer monsoon rainfall,
+            which won the <b>Best Poster Award at TROPMET 2026</b>, predicting cyclone intensification in the Bay of
+            Bengal, sparse-regression models of tropical cyclone tracks, rain fade on millimetre-wave links, and
+            WRF-based weather forecasting. I'm increasingly drawn to the cryosphere and to how ice, ocean and
+            atmosphere interact.
+          </p>
+          <p>
+            Outside work I've spent years on astronomy outreach, radio hardware and building rovers and rockets
+            with student teams.
           </p>
         </section>
 
@@ -247,186 +246,83 @@
 
           <ul class="service-list">
 
-          <li class="service-item">
-
-            <div class="service-icon-box">
-              <img src="./assets/images/ml.png" alt="ml icon" width="40">
-            </div>
-
-            <div class="service-content-box">
-              <h4 class="h4 service-item-title">Machine Learning</h4>
-
-              <p class="service-item-text">
-                Design, Train, Test and Deploy Numeric, CV, NLP, Generative and TimeSeries Models.
-              </p>
-            </div>
-
-          </li>
+            <li class="service-item">
+              <div class="service-icon-box">
+                <img src="./assets/images/backend.png" alt="" width="40">
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Product Architecture</h4>
+                <p class="service-item-text">
+                  Take products from concept to shipped: hardware prototypes, on-device desktop apps, LLM platforms and the backends behind them.
+                </p>
+              </div>
+            </li>
 
             <li class="service-item">
-
               <div class="service-icon-box">
-                <img src="./assets/images/cfd.png" alt="cfd icon" width="40">
+                <img src="./assets/images/ml.png" alt="" width="40">
               </div>
-
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">CFD Analysis</h4>
-
+                <h4 class="h4 service-item-title">Edge AI &amp; Computer Vision</h4>
                 <p class="service-item-text">
-                  Design, Simulate and Analyse Incompressible, Compressible and Turbulent Flow Systems.
+                  Occupancy analytics on CCTV, searchable video indexing, document table extraction and motion amplification, running on local hardware.
                 </p>
               </div>
-
-              <li class="service-item">
-
-                <div class="service-icon-box">
-                  <img src="./assets/images/backend.png
-                  " alt="design icon" width="40">
-                </div>
-  
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Web Development</h4>
-  
-                  <p class="service-item-text">
-                    Write RESTful Applications in Python and GoLang using SQL and NoSQL databases.
-                  </p>
-                </div>
-  
-              </li>
-  
             </li>
-
-            
 
             <li class="service-item">
-
               <div class="service-icon-box">
-                <img src="./assets/images/stocks.png" alt="stock icon" width="40">
+                <img src="./assets/images/cfd.png" alt="" width="40">
               </div>
-
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Financial Systems Modelling</h4>
-
+                <h4 class="h4 service-item-title">Weather &amp; Climate Modelling</h4>
                 <p class="service-item-text">
-                  Perform Computational Technical Analysis on Stocks, ETFs and Debt Instruments to infer investment insights.
+                  WRF forecasting pipelines and physics-guided ML for monsoon rainfall and tropical cyclone tracks.
                 </p>
               </div>
-
             </li>
 
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-        <section class="testimonials">
-          <!--
-
-          <h3 class="h3 testimonials-title">Testimonials</h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Daniel lewis</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                    lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                    consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                  </p>
-                </div>
-
+            <li class="service-item">
+              <div class="service-icon-box">
+                <ion-icon name="airplane-outline" class="service-ion" aria-hidden="true"></ion-icon>
               </div>
-            </li>
-          </ul>
-        -->
-
-        </section>
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              <time datetime="2021-06-14">14 June, 2021</time>
-
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Simulation</h4>
+                <p class="service-item-text">
+                  Drone HITL/SITL simulators in Unreal Engine, and automated OpenFOAM CFD, from virtual wind tunnels to rocket nozzles.
                 </p>
               </div>
+            </li>
 
-            </div>
+            <li class="service-item">
+              <div class="service-icon-box">
+                <ion-icon name="radio-outline" class="service-ion" aria-hidden="true"></ion-icon>
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">RF &amp; Signal Processing</h4>
+                <p class="service-item-text">
+                  SDR-based geolocation (TDoA), weather-satellite reception, antenna design and ionospheric sensing.
+                </p>
+              </div>
+            </li>
 
-          </section>
-
-        </div>
-
-
-        <!--
-          - clients
-        -->
-
-        <section class="clients">
-          <!--
-
-          <h3 class="h3 clients-title">Clients</h3>
-
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-1-color.png" alt="client logo">
-              </a>
+            <li class="service-item">
+              <div class="service-icon-box">
+                <img src="./assets/images/stocks.png" alt="" width="40">
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Quantitative Analytics</h4>
+                <p class="service-item-text">
+                  Equities research and backtesting, fund risk scoring, and transaction anomaly detection.
+                </p>
+              </div>
             </li>
 
           </ul>
-          -->
 
         </section>
 
       </article>
-
-
 
 
 
@@ -447,101 +343,143 @@
               <ion-icon name="briefcase-outline"></ion-icon>
             </div>
 
-            <h3 class="h3">Professional Experience</h3>
+            <h3 class="h3">Experience</h3>
           </div>
 
           <ol class="timeline-list">
 
             <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Co-Founder</h4>
+              <h4 class="h4 timeline-item-title">Wayhike Technologies</h4>
+              <span>Sep 2025 — Present</span>
+              <ul class="timeline-text">
+                <li>• Built <b>Envisio</b> end to end, from concept to a production-ready alpha prototype on the RK3576 NPU: edge hardware and sensor pipelines that automate HVAC and lighting to save energy across enterprise facilities.</li>
+                <li>• Engineered <b>Amplifeyed</b>, combining a ReSpeaker microphone array with computer vision for real-time acoustic and motion amplification, anomaly detection and predictive maintenance.</li>
+                <li>• Designed and shipped privacy-first AI software: <b>TableLift</b> (on-device document-to-Excel conversion at 99.7% accuracy), <b>EZTrade Desktop</b> (NSE equities research with ML time-series strategy backtesting), <b>Ken</b> (hiring, candidate evaluation and onboarding) and <b>Able</b> (an open-source career-readiness tool with tailored study plans).</li>
+                <li>• Engineered an I-WRF evaluation pipeline for micro-climate atmospheric dynamics and extended it into <b>Nimbus</b>, a daily weather forecasting platform with interactive 3D atmospheric visualisation on CesiumJS.</li>
+              </ul>
+            </li>
 
+            <li class="timeline-item">
               <h4 class="h4 timeline-item-title">Innovations Lead</h4>
               <h4 class="h4 timeline-item-title">RSKD Labs Pvt. Ltd.</h4>
-
-              <span>Aug 2023 — Present</span>
-
-              <p class="timeline-text">
-                <li style="color:rgb(195, 195, 195)">
-                  • Leading a team of 5 designers and developers to build full stack client facing applications with Figma, Vue.js and FastAPI, deployed on AWS.
-                </li>
-                <li style="color:rgb(195, 195, 195)">
-                  • Implemented local RAG pipeline and trained vision models on top of YOLOv8 for image processing.
-                </li>
-                <li style="color:rgb(195, 195, 195)">
-                  • Built desktop GUI apps with WxWidgets for internal tools.
-                </li>
-              </p>
-              <br>
-
+              <span>Feb 2024 — Present</span>
+              <ul class="timeline-text">
+                <li>• Co-developed <b>Vimaan</b>, a HITL/SITL simulation platform for FPV, multirotor and VTOL drones: core simulation engine, a photorealistic Unreal Engine 5.4 environment recreating real-world terrain, PX4 and Betaflight integration, and Gemma-based pilot feedback.</li>
+                <li>• Leading <b>Drishti</b>, an on-prem system that indexes faces and objects across video sources into a natural-language-searchable database, with node-based alerting pipelines.</li>
+                <li>• Architected <b>Insights</b> for SchoolingEdge, an AI-powered student and school performance evaluation system used by 100+ students and parents.</li>
+                <li>• Automated OpenFOAM CFD pipelines that take STL geometries through virtual wind-tunnel runs, characterising drag and safe operating, turning and loading limits, and generating CFD reports for simulation-in-the-loop design.</li>
+              </ul>
             </li>
 
             <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Research & Development Consultant</h4>
-              <h4 class="h4 timeline-item-title">Emsec Pvt. Ltd.</h4>
-
+              <h4 class="h4 timeline-item-title">R&amp;D Engineer</h4>
+              <h4 class="h4 timeline-item-title">RSKD Labs Pvt. Ltd.</h4>
               <span>Aug 2023 — Jan 2024</span>
-
-              <p class="timeline-text">
-                <li style="color:rgb(195, 195, 195)">
-                  • Wrote ODE solvers and did signal processing in SciPy to solve real-world problems numerically.
-                </li>
-                <li style="color:rgb(195, 195, 195)">
-                  • Designed UI Wireframes and closely monitored the development of the GUI products that interfaced with the numerical solvers.
-                </li>
-                <li style="color:rgb(195, 195, 195)">
-                  • Led weekly scrum meetings and wrote internal documentation for the products.
-                </li>
-              </p>
-              <br>
-
+              <ul class="timeline-text">
+                <li>• Led a team of five designers and developers building client products with Figma, Vue.js, FastAPI and AWS.</li>
+                <li>• Mentored a team that built website-defacement detection from file hashes, DOM-tree and visual similarity (SSIM, pHash), with automated email alerts.</li>
+                <li>• Built <b>FinHive</b>, an OCR tool that categorises client transactions and flags anomalies for auditors, and <b>Scored</b>, a RAG-based question paper generator.</li>
+              </ul>
             </li>
 
             <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">R&amp;D Consultant</h4>
+              <h4 class="h4 timeline-item-title">EMSEC Pvt. Ltd.</h4>
+              <span>Jan 2023 — Jan 2024</span>
+              <ul class="timeline-text">
+                <li>• Project lead for a TDoA radio geolocation system: NixOS nodes with GPSDO-disciplined BladeRF SDRs, networked over both GSM and wired Ethernet for uninterrupted data transfer.</li>
+                <li>• Built a GCC-PHAT model in SciPy that turns time-difference-of-arrival between GSM-synchronised node pairs into hyperbolic range rings, localising RF emitters on the WGS-84 globe as a spatial probability map.</li>
+                <li>• Designed the UI and led frontend and backend development with a team of four, reported bi-weekly to management and international stakeholders, and ran end-to-end field testing.</li>
+              </ul>
+            </li>
 
+            <li class="timeline-item">
               <h4 class="h4 timeline-item-title">Analyst</h4>
               <h4 class="h4 timeline-item-title">Deloitte USI | Mumbai</h4>
-
               <span>Nov 2022 — Jul 2023</span>
-
-              <p class="timeline-text">
-                <li style="color:rgb(195, 195, 195)">
-                  • Helped condense client requirements into a curated list of actionable items for the development team, saving weeks of effort.
-                </li>
-                <li style="color:rgb(195, 195, 195)">
-                  • Conducted in-depth analysis of existing Integrated Eligibility Systems (IES) solutions to identify and address inefficiencies 
-                  through extensive discussions with stakeholders.
-                </li>
-                <li style="color:rgb(195, 195, 195)">
-                  • Designed and developed RESTful APIs to convert monolithic IES systems into microservices using SpringBoot.
-                </li>
-              </p>
-              <br>
-
+              <ul class="timeline-text">
+                <li>• Analysed New York State's Integrated Eligibility System (SNAP and other benefits) and condensed client requirements into actionable items, saving weeks of effort.</li>
+                <li>• Built Spring Boot REST APIs to break the monolithic system into microservices, and certified as an AWS Certified Developer – Associate.</li>
+              </ul>
             </li>
-            
-            <li class="timeline-item">
 
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Student Researcher</h4>
+              <h4 class="h4 timeline-item-title">SASTRA Keysight RF Centre of Excellence</h4>
+              <span>Feb 2022 — Jul 2022</span>
+              <ul class="timeline-text">
+                <li>• Estimated ionospheric VTEC from GPS L1/L2 delays and trained a BiLSTM on solar and geomagnetic indices.</li>
+                <li>• Built a quadrifilar helix (QFH) antenna and a dipole antenna to receive NOAA weather-satellite APT imagery at 137 MHz.</li>
+                <li>• Designed a corner-reflector antenna and filter for pulsar and 21 cm hydrogen-line observation; co-ran a HAM radio workshop for 150+ people.</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item">
               <h4 class="h4 timeline-item-title">Data and Technologies Intern</h4>
               <h4 class="h4 timeline-item-title">FinTuple Technologies</h4>
-
               <span>May 2020 — Oct 2020</span>
+              <ul class="timeline-text">
+                <li>• Built a Selenium pipeline that scraped ~760 daily NSDL bond-trade reports into a database of ~133,000 primary- and secondary-market trades.</li>
+                <li>• Wrote parsers for the portfolio disclosures of 18 asset management companies, each in its own Excel format.</li>
+                <li>• Designed, with MBA analysts, a monthly risk score for 16 credit-risk debt funds (Jan 2018 – Apr 2020) combining liquidity, maturity, credit ratings and AUM outflows.</li>
+              </ul>
+            </li>
 
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="flask-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Research</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Data-Driven vs Physics-Informed Prediction of Bay of Bengal Cyclonic Intensification</h4>
+              <span>Accepted for poster presentation · OSICON 2027, IITM Pune</span>
               <p class="timeline-text">
-                <li style="color:rgb(195, 195, 195)">
-                  • Performed web scraping with Selenium to get historical mutual fund data, and performed data preprocessing
-                  using Pandas to make the data MS Excel - friendly.
-                </li>
-                <li style="color:rgb(195, 195, 195)">
-                  • Designed from ground up and built statistical models to categorize and rank the
-                  performance of debt-based funds, working closely with MBA graduates.
-                </li>
-                <li style="color:rgb(195, 195, 195)">
-                  • Helped design a MySQL database in the 4th normal form to leverage the dataset
-                  and models created for integration into other business applications.
-                </li>
+                Predicting depression-to-cyclonic-storm intensification (over 34 kt within 48 h) in the Bay of Bengal with data-driven and physics-informed ML, using IMD best-track, ERA5 and MERRA-2.
               </p>
-              <br>
+            </li>
 
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">From Weather to Outages: Minute-Scale Rain-Fade Analysis of Millimetre-Wave Links</h4>
+              <span>Accepted for paper presentation · RFCON-2, SASTRA (IEEE)</span>
+              <p class="timeline-text">
+                An open tool that simulates rain fade on mmWave and sub-THz links from IMERG and ERA5-Land data for Indian cities, and optimises modulation, power and band-switching policies with NSGA-II against ITU-R baselines.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Physics-Guided ML for Indian Summer Monsoon Rainfall</h4>
+              <span>2026 · TROPMET, NCMRWF Noida · Best Poster Award</span>
+              <p class="timeline-text">
+                Physics-informed CNNs and Vision Transformers for seasonal, grid-scale rainfall prediction over the Indian subcontinent.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Tropical Cyclone Tracks with SINDy and Satellite Imagery</h4>
+              <span>2025 · SciNoj Light #1</span>
+              <p class="timeline-text">
+                Recovered candidate governing equations of North Indian Ocean cyclone tracks from METEOSAT-7 imagery using sparse regression.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Ionospheric VTEC Modelling</h4>
+              <span>2022 · SASTRA Keysight RF CoE</span>
+              <p class="timeline-text">
+                Dual-frequency GPS estimates of total electron content, modelled with a BiLSTM from F10.7 and Ap indices.
+              </p>
             </li>
 
           </ol>
@@ -561,19 +499,75 @@
           <ol class="timeline-list">
 
             <li class="timeline-item">
-
               <h4 class="h4 timeline-item-title">SASTRA Deemed University</h4>
-              <h6 class="h4 timeline-item-title">B. Tech., Mechanical Engineering</h4>
-
+              <h4 class="h4 timeline-item-title">B. Tech., Mechanical Engineering</h4>
               <span>2018 — 2022</span>
-
               <p class="timeline-text">
-                Coursework in Compressible Flow, Systems Modelling, Dynamics and Control,
-                Numerical and Statistical Methods, Industrial Robotics, Electronic and Hybrid Vehicle Design,
-                Production Planning and Control, and Resource Management.
+                Coursework in Compressible Flow, Systems Modelling, Dynamics and Control, Numerical and Statistical
+                Methods, Operations Research and Industrial Robotics.
               </p>
-
             </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Chinmaya Vidyalaya, Delhi</h4>
+              <h4 class="h4 timeline-item-title">12th Grade (CBSE) – 93.2%</h4>
+              <span>2018</span>
+              <p class="timeline-text">Physics, Chemistry, Mathematics and Computer Science. School topper in Physics.</p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Frank Anthony Public School, Delhi</h4>
+              <h4 class="h4 timeline-item-title">10th Grade (ICSE) – 90.4%</h4>
+              <span>2016</span>
+              <p class="timeline-text">Physics, Chemistry, Mathematics, Biology, Computer Science and French.</p>
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="ribbon-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Awards &amp; Certifications</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">IMS-FERCC Best Poster Presentation Award, TROPMET</h4>
+              <span>Nov 2026</span>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Small Drone Remote Pilot Certification (sUAS)</h4>
+              <span>Jan 2026</span>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Google Data Analytics Professional Certificate</h4>
+              <span>2023</span>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">AWS Certified Developer – Associate</h4>
+              <span>Feb 2023 — Feb 2026</span>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">2nd Place, Ad'Venture Pitch Fest, E-Cell SASTRA</h4>
+              <span>2019</span>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">XPRIZE Visioneering Wiki Contest Winner</h4>
+              <span>2018 · Saving Coral Reefs and Off-Grid Energy Access</span>
+            </li>
+
           </ol>
 
         </section>
@@ -585,42 +579,40 @@
           <ul class="skills-list content-card">
 
             <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h4"><b>Languages: </b></h5>
-              </div>
+              <h5 class="h4">Modelling &amp; Simulation</h5>
+              <p class="skills-text">WRF, OpenFOAM, ParaView, Gmsh, MATLAB/Simulink, Ansys HFSS, Unreal Engine</p>
             </li>
 
             <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Python 3, Java, JavaScript, R, MATLAB, SQL, C, C++, GoLang</h5>
-              </div>
+              <h5 class="h4">Machine Learning</h5>
+              <p class="skills-text">Physics-guided ML, CNNs, Vision Transformers, LSTMs, SINDy, YOLO, RAG and LLM pipelines; TensorFlow, scikit-learn</p>
             </li>
 
             <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h4"><b>Tools: </b></h5>
-              </div>
+              <h5 class="h4">Earth &amp; Geospatial Data</h5>
+              <p class="skills-text">ERA5, IMERG, MERRA-2, IMD best-track, satellite imagery, CesiumJS, MapLibre</p>
             </li>
 
             <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Git, GitFlow, Jupyter, Trello, AWS, Tableau, Paraview, MS PowerPoint, MS Excel</h5>
-              </div>
+              <h5 class="h4">Languages</h5>
+              <p class="skills-text">Python, C/C++, Java, JavaScript/TypeScript, Julia, R, MATLAB, SQL, Go</p>
+            </li>
+
+            <li class="skills-item">
+              <h5 class="h4">Engineering</h5>
+              <p class="skills-text">FastAPI, Spring Boot, Vue.js, React, Docker, AWS, PostgreSQL, MongoDB, Linux, Git</p>
+            </li>
+
+            <li class="skills-item">
+              <h5 class="h4">Hardware</h5>
+              <p class="skills-text">Rockchip and ARM edge devices, SDRs (BladeRF, RTL-SDR), GNU Radio, antennas (QFH, dipole, corner reflector), PX4 and Betaflight flight stacks</p>
             </li>
 
           </ul>
 
         </section>
 
-        <br>
-
-        <button>
-          <a href="resume/Naimish_Resume_May_24.pdf" download="Naimish_Resume.pdf" style="color:rgb(110, 144, 236)">Download Resume</a>
-        </button>
-
       </article>
-
-
 
 
 
@@ -636,325 +628,26 @@
 
         <section class="projects">
 
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Mechanical Engineering</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Machine Learning</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web Development</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Astronomy</button>
-            </li>
-
+          <!--
+            PROJECTS
+            Add or remove GitHub repository URLs below, one per line, in the order you want them shown.
+            Cards appear in this order. Each card's title, description, language and preview image are filled
+            in from GitHub automatically. Repositories must be public to show their details.
+          -->
+          <ul class="repo-source" data-repos hidden>
+            <li>https://github.com/Naimish240/TC-SINDy-NIO</li>
+            <li>https://github.com/Naimish240/Megha</li>
+            <li>https://github.com/Naimish240/CFD-For-Ventilation-Analysis</li>
+            <li>https://github.com/Naimish240/OpenFOAM_Wind_Tunnel</li>
+            <li>https://github.com/Naimish240/KelvinHelmholtzSimulation</li>
+            <li>https://github.com/Naimish240/rocket-lander</li>
+            <li>https://github.com/Naimish240/WebCam-Cosmic-Rays</li>
+            <li>https://github.com/Naimish240/ExoplanetSearch</li>
+            <li>https://github.com/Naimish240/fm-demodulator</li>
+            <li>https://github.com/Naimish240/adsb-demodulator</li>
           </ul>
 
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-select-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Mechanical Engineering</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Machine Learning</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web Development</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Astronomy</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <li class="project-item  active" data-filter-item data-category="Mechanical Engineering,Astronomy">
-              <a href="https://github.com/Naimish240/Liquid-Rocket-Engine" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://www.grc.nasa.gov/WWW/K-12/airplane/Images/lrockth.gif" alt="Liquid Rocket Engine" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Design and Analysis of a Liquid Rocket Engine</h3>
-
-                <p class="project-category">Mechanical Engineering</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Mechanical Engineering">
-              <a href="https://github.com/Naimish240/CFD-For-Ventilation-Analysis" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://github.com/Naimish240/CFD-For-Ventilation-Analysis/blob/main/simulations/icofoam_cases/3_branch_shifted_bed_shifted_main/screenshots/Screenshot%20from%202021-11-13%2021-39-17.png?raw=true" alt="ventilation analysis" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">COVID 19 Ward Ventilaiton Analysis with CFD</h3>
-
-                <p class="project-category">Mechanical Engineering</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Machine Learning,Web Development">
-              <a href="http://meghaapps.github.io/" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://github.com/MeghaApps/meghaapps.github.io/blob/main/images/appImage_800.png?raw=true" alt="Megha" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Ground Based Cloud Classification On Edge Using CNN and TFLite</h3>
-
-                <p class="project-category">ML | Web Dev</p>
-
-              </a>
-            </li>
-            
-            <li class="project-item  active" data-filter-item data-category="Machine Learning">
-              <a href="https://github.com/Naimish240/FRIENDS_Analysis" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://wallpapercave.com/wp/wp6995008.jpg" alt="friends" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Analysis of the FRIENDS TV series</h3>
-
-                <p class="project-category">ML | Data Analysis</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Machine Learning,Astronomy">
-              <a href="https://github.com/Naimish240/CuriosityClassifier" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/NASA_Mars_Rover.jpg/1500px-NASA_Mars_Rover.jpg" alt="curiosity" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Semi Supervised Classification of Images shot by Curiosity Rover</h3>
-
-                <p class="project-category">ML | Astro</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Machine Learning">
-              <a href="https://github.com/Naimish240/TwitchEmoteGenerator" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://blog.twitch.tv/assets/uploads/03-glitch.jpg" alt="twitch" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Training DCGAN to generate Custom Twitch Emotes</h3>
-
-                <p class="project-category">Machine Learning</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Web Development">
-              <a href="https://github.com/Naimish240/WhatsAppWebStuff" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/1200px-WhatsApp.svg.png" alt="whatsapp" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Bulk WhatsApp Web Message Sender</h3>
-
-                <p class="project-category">Web Development | Automation</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Mechanical Engineering">
-              <a href="https://github.com/Naimish240/3DoF-Robotic-Arm" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://cdn-icons-png.flaticon.com/512/1839/1839269.png" alt="3dof" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Designing and Controlling a 3 DoF Robot through an Android App</h3>
-
-                <p class="project-category">Mechanical Engineering</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Astronomy">
-              <a href="https://github.com/Naimish240/WebCam-Cosmic-Rays" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://letstalkscience.ca/sites/default/files/styles/x_large/public/2019-10/Cosmic_ray_scattering.png?itok=40XuvHlH" alt="cosmic" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Building a Cosmic Ray Detector using a USB Webcam</h3>
-
-                <p class="project-category">Astronomy</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Mechanical Engineering,Astronomy">
-              <a href="https://github.com/Naimish240/rocket-lander" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://media.wired.com/photos/5926ed3dcefba457b079b95e/master/pass/spacex-rocket-landing-531752474.jpg" alt="PID" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Developing a PID Controller to Launch and Propulsively Land a Rocket</h3>
-
-                <p class="project-category">Mechanical Engineering | Astro</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Machine Learning,Astronomy">
-              <a href="https://github.com/Naimish240/Dimensionality-Reduction-for-Studying-Diffuse-CGM" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://ned.ipac.caltech.edu/level5/March18/Tumlinson/Figures/figure1.jpg" alt="CGM" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Dimensionality Reduction on Diffuse Circum Galactic Medium</h3>
-
-                <p class="project-category">ML | Astro</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Web Development">
-              <a href="https://github.com/Naimish240/AutoMeet" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://pbs.twimg.com/profile_images/1226910817108533249/S1_5wU2O_400x400.jpg" alt="automeet" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Auto Meet</h3>
-
-                <p class="project-category">Web Development | Automation</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Web Development,Machine Learning">
-              <a href="https://github.com/Naimish240/NPTEL-Course-Generator" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://yt3.ggpht.com/ytc/AMLnZu9Z-w6SvWrrVpb06Q_NoRE8vtNKKy4WHy1-DKk8yw=s900-c-k-c0x00ffffff-no-rj" alt="nptel" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Using NLP Techniques to Generate NPTEL Course Titles</h3>
-
-                <p class="project-category">ML | Web Scraping</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Web Development,Machine Learning">
-              <a href="https://github.com/Naimish240/OpinionClassifier" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="data:image/jpeg;base64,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RHfYB7erf6tXIxHHGRDQjk99wD5W7leB4RxTJEWtfoBsHE2Hlfu38ly8a4ue9zgwm50NnZnnq/u6DVYvYfeOXfwO+41xaGk3cc3cDZz/AEb7rR1XU6nisSEtN9dyw3d95539F09kc05trrrkbt6n+650dPDAPpD2jv3bTp6v/stpUqcPdxctFn+uuB0bPTqS9/BR4uWXlzfKN5aK+K5dax7wXNdnYPs6AdW7/itSVyJ65z/Z91vdG3QLjXXVs6qKP9Tvz4X8kkc+2+A5/wBC9uPny420u29QQpZVRbnGERRIYRRVSBFiVkokMFYoqpAxRFEhkRCoVNxhREUgEREAEREAVFFUwKFVFVQMqqiJiKsliqqQjJFFUxFRRVMCLk01W+PQag+806h3ouOimUIzVpK6NaVadKSlBtM5jqeCbY9k/wAD7p+93I2ihh/SOzH902383LhIsvBlkpu2n7z+/M6/bKb950472uNvNxWF/wDXWLOZPWuIytGRn2W6fj4ri9URbQpxgrRXffE5a20VKrvN37yXBLkiqIorMSooiLgFFUUgFEWKACqLFS2MKKqKRhRFEgCiIkxkREUgEREAEREAFVEQBVVFVQFVWKqYiqqKpgZIsVVQjJFETAyRRExBVEQAREQAREQARREAVRFEgIqixSbGFVFEgCIokMKIokMKKqKQCIiQBERABERABERAFQIipAVVETBlQIiYioiJiKqiJgFURMAiImIIiIAIiIAIiJARERIZFCiIYBREUjIUREhoiiIkwIURFIBERABERAH/2Q==" alt="opinion" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Training and Deploying an NLP Classifier to Identify Opined Statements</h3>
-
-                <p class="project-category">ML | Web Dev</p>
-
-              </a>
-            </li>
-
-
-
-          </ul>
+          <ul class="project-list" data-project-list></ul>
 
         </section>
 
@@ -963,9 +656,6 @@
     </div>
 
   </main>
-
-
-
 
 
 
