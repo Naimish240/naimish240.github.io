@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nimbus: 3D weather and sky</title>
+    <meta name="description" content="Nimbus is a free weather app that turns the real forecast into a 3D sky: clouds, rain, wind, lightning and rainbows, over any place on Earth." />
+    <link rel="canonical" href="https://naimish.cc/Nimbus/" />
+    <meta name="theme-color" content="#0a0e13" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nimbus" />
+    <meta property="og:title" content="Nimbus: 3D weather and sky" />
+    <meta property="og:description" content="Nimbus is a free weather app that turns the real forecast into a 3D sky: clouds, rain, wind, lightning and rainbows, over any place on Earth." />
+    <meta property="og:url" content="https://naimish.cc/Nimbus/" />
+    <meta property="og:image" content="https://naimish.cc/Nimbus/assets/og.jpg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Nimbus: a rainbow over a sea of cloud" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="hero">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/hero-tall.webp" width="900" height="1225" />
+        <img src="assets/hero-wide.webp" width="1920" height="1535" fetchpriority="high" alt="A double rainbow over a sea of cloud near Kilimanjaro, seen in Nimbus" />
+      </picture>
+      <div class="hero-text">
+        <img class="icon" src="assets/icon-192.png" width="84" height="84" alt="" />
+        <h1>Nimbus</h1>
+        <p class="lead">A free weather app that turns the real forecast into a 3D sky you can fly around and stand in.</p>
+        <a class="button" href="https://nimbus.wayhike.com">Open Nimbus</a>
+        <p class="where">Runs in your browser. Android and iPhone apps are on the way.</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section">
+        <div class="wrap split">
+          <div class="copy">
+            <h2>Rainbows and lightning, in true 3D</h2>
+            <p><strong>Rainbows</strong> are worked out from the height of the sun and the rain in the forecast, then drawn where you would see them: opposite the sun, at the right size, with the fainter second bow when there is one.</p>
+            <p><strong>Lightning</strong> flashes inside the storms the forecast expects. Fly around the cloud and watch the bolts branch down to the ground below.</p>
+            <p>Around them are forecast clouds, rain and wind over real terrain. Add temperature or humidity, or slice through the air to see inside.</p>
+            <p class="note">Lightning here is a forecast, not live strike detection, so follow your local weather service for warnings.</p>
+          </div>
+          <div class="shots">
+            <figure class="shot">
+              <img src="assets/lightning.webp" srcset="assets/lightning-480.webp 480w, assets/lightning.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="A branching lightning bolt reaching farmland, with green wind arrows around it" />
+              <figcaption>A storm in the built-in 3D demo, with wind arrows.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/rainbow.webp" srcset="assets/rainbow-480.webp 480w, assets/rainbow.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="Looking north-east at a double rainbow above a layer of cloud, with a marker pointing left to the sun" />
+              <figcaption>A forecast rainbow near Kilimanjaro at 6 PM.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dusk">
+        <div class="wrap split flip">
+          <div class="copy">
+            <h2>Stand here, and look up</h2>
+            <p>Pick any place, tap “Stand here”, and you are on the ground looking at its sky. Drag to look around, or let the view follow your phone as you turn.</p>
+            <p>Markers show where the sun and moon are, how much of the moon is lit, and which way to face for a rainbow or a storm.</p>
+            <p>Move through the hours to see how the light will change. Sunrises and sunsets take their colour from the clouds in the forecast.</p>
+          </div>
+          <div class="shots">
+            <figure class="shot">
+              <img src="assets/stand.webp" srcset="assets/stand-480.webp 480w, assets/stand.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="Snowy peaks of the Caucasus under streaked high cloud, with the sun low behind it" />
+              <figcaption>Late afternoon by Mount Elbrus.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/sunrise.webp" srcset="assets/sunrise-480.webp 480w, assets/sunrise.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="A yellow and red band of sunrise along a dark horizon, with the sun marked" />
+              <figcaption>Sunrise near the Andes, 7 AM.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section night">
+        <div class="wrap split">
+          <div class="copy">
+            <h2>After dark, a star chart</h2>
+            <p>At night the same view shows the bright stars and the constellations people know, in their places for that spot and hour.</p>
+            <p>The forecast decides what you can see. Cloud and fog hide the stars behind them, and moonlight and twilight wash out the faint ones.</p>
+          </div>
+          <figure>
+            <svg class="chart" viewBox="100 -20 590 550" role="img" aria-label="Orion and Taurus, with Betelgeuse, Rigel, Aldebaran and the Pleiades named">
+              <g class="lines"><polyline points="256,243 192,274 237,395 214,495 321,476 265,374 287,289 256,243"/><polyline points="192,274 287,289"/><polyline points="237,395 251,385 265,374"/><polyline points="250,99 439,156 489,165 459,120 285,3"/><polyline points="489,165 552,202"/></g><g class="stars"><circle cx="439" cy="156" r="4.0"/><circle cx="251" cy="385" r="3.2"/><circle cx="237" cy="395" r="3.1"/><circle cx="287" cy="289" r="3.2"/><circle cx="192" cy="274" r="4.3"/><circle cx="285" cy="3" r="3.2"/><circle cx="459" cy="120" r="1.6"/><circle cx="489" cy="165" r="1.6"/><circle cx="552" cy="202" r="1.6"/><circle cx="256" cy="243" r="1.6"/><circle cx="265" cy="374" r="2.7"/><circle cx="580" cy="45" r="2.1"/><circle cx="321" cy="476" r="4.7"/><circle cx="214" cy="495" r="2.8"/><circle cx="250" cy="99" r="2.0"/></g><g class="names"><text x="440" y="182" text-anchor="middle">Aldebaran</text><text x="181" y="279" text-anchor="end">Betelgeuse</text><text x="590" y="49">Pleiades</text><text x="331" y="480">Rigel</text></g>
+              <text class="title" x="335" y="395">Orion</text><text class="title" x="390" y="75">Taurus</text>
+            </svg>
+            <figcaption>Orion and Taurus, drawn from the app’s own star list.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section after-night">
+        <div class="wrap">
+          <div class="split flip">
+            <div class="copy">
+              <h2>Know when to look up</h2>
+              <p>Save your favourite places and the phone app will tell you when the forecast has something worth seeing:</p>
+              <ul>
+                <li>rainbows, storms and vivid sunsets, about 30 minutes ahead</li>
+                <li>vivid sunrises, valley fog and seas of cloud, the evening before</li>
+                <li>clear nights for stargazing, before it gets dark</li>
+              </ul>
+              <p>Choose the kinds you care about and set quiet hours. Alerts work where a <a href="support.html#no-alerts">detailed local forecast</a> is available.</p>
+            </div>
+            <div class="shots one">
+              <figure class="shot">
+              <img src="assets/alerts.webp" srcset="assets/alerts-480.webp 480w, assets/alerts.webp 720w" sizes="300px" width="720" height="1440" loading="lazy" alt="The Places and Sky Alerts settings, with three saved places, a switch for each kind of alert, and quiet hours" />
+              <figcaption>Sky alerts, with example places.</figcaption>
+            </figure>
+            </div>
+          </div>
+          <div class="widget-block">
+            <div class="copy">
+              <h2>Horizon, a widget for Android</h2>
+              <p>Your next rainbow, storm, vivid sky or starry night on the home screen, with the time and the way to face.</p>
+            </div>
+            <ul class="widgets">
+            <li><img src="assets/widget-rainbow.webp" width="360" height="360" loading="lazy" alt="Rainbow chance at 4:40 PM, look north-east" /></li>
+            <li><img src="assets/widget-storm.webp" width="360" height="360" loading="lazy" alt="Storms likely from 11:58 PM to 2 AM, to the north-west" /></li>
+            <li><img src="assets/widget-stars.webp" width="360" height="360" loading="lazy" alt="Clear stars from 11:58 PM to 3:19 AM, moon 12% lit" /></li>
+            <li><img src="assets/widget-sunset.webp" width="360" height="360" loading="lazy" alt="Pink sunset at 5:27 PM, look south-west" /></li>
+            <li><img src="assets/widget-sunrise.webp" width="360" height="360" loading="lazy" alt="Pink and golden sunrise on Thursday at 7:08 AM, look south-east" /></li>
+            <li><img src="assets/widget-cloudsea.webp" width="360" height="360" loading="lazy" alt="Sea of clouds likely at 7:15 AM, look below you" /></li>
+            </ul>
+            <p class="note">Example cards.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap split">
+          <div class="copy">
+            <h2>The everyday forecast, too</h2>
+            <p>Hour-by-hour temperature, rain, wind, cloud and visibility for any point on the map.</p>
+            <p>Tap the map for the whole column of air above it, from the soil to the stratosphere, and compare the GFS and IFS models.</p>
+            <p>Nimbus is free, with no ads, no payments and no account. Your saved places stay on your device.</p>
+          </div>
+          <div class="shots">
+            <figure class="shot">
+              <img src="assets/forecast.webp" srcset="assets/forecast-480.webp 480w, assets/forecast.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="Forecast panel showing 19 degrees and rain, with hourly and daily forecasts, wind and humidity" />
+              <figcaption>The forecast for a saved place.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/profile.webp" srcset="assets/profile-480.webp 480w, assets/profile.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="Chart of temperature against height, from the soil up to about 50 kilometres" />
+              <figcaption>Temperature with height above one point.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section film">
+        <div class="wrap">
+          <h2>See it move</h2>
+          <video controls muted playsinline preload="none" poster="assets/video-poster.webp" width="1280" height="720" aria-label="A 19-second silent tour of Nimbus: a rainbow, a sunrise, a storm in the 3D demo, the forecast and sky alerts">
+            <source src="assets/nimbus.mp4" type="video/mp4" />
+            <a href="assets/nimbus.mp4">Watch the video</a>
+          </video>
+        </div>
+      </section>
+
+      <section class="section" id="credits">
+        <div class="wrap">
+          <h2>Data and credits</h2>
+          <dl class="credits">
+            <div><dt>Global forecasts</dt><dd><a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast">NOAA / NCEP Global Forecast System</a> (GFS 0.25°) and <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF open data</a> (IFS 0.4°)</dd></div>
+            <div><dt>Detailed local forecasts</dt><dd>Run with the <a href="https://www.mmm.ucar.edu/models/wrf">Weather Research and Forecasting model</a> (WRF)</dd></div>
+            <div><dt>Satellite imagery</dt><dd><a href="https://cloudless.eox.at">EOxCloudless 2025</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></dd></div>
+            <div><dt>3D globe</dt><dd><a href="https://cesium.com/platform/cesiumjs/">CesiumJS</a> by Cesium GS, Inc. (Apache 2.0), with Cesium OSM Buildings</dd></div>
+            <div><dt>Terrain and roads</dt><dd><a href="https://www.esri.com">Esri</a> World Elevation 3D Terrain and World Transportation (Esri, Garmin, HERE, © OpenStreetMap contributors)</dd></div>
+            <div><dt>Map</dt><dd>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="soon">
+        <div class="wrap">
+          <h2>See what tomorrow’s sky looks like</h2>
+          <p>Nimbus works in the browser today. Android and iPhone apps are on the way.</p>
+          <a class="button" href="https://nimbus.wayhike.com">Open Nimbus</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>Nimbus, by Naimish</p>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="support.html">Support</a>
+      </div>
+    </footer>
+  </body>
+</html>
