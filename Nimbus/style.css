@@ -1,0 +1,482 @@
+/* Nimbus landing page. Colours follow the app: near-black blue ground, white controls, glass panels. */
+:root {
+  --ground: #0a0e13;
+  --night: #05070c;
+  --panel: #151b25;
+  --line: rgb(255 255 255 / 0.15);
+  --text: #f4f6f9;
+  --soft: #b6bfcc;
+  --link: #a9d4ff;
+  --radius: 14px;
+  --gutter: clamp(20px, 5vw, 56px);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font:
+    400 1.0625rem/1.65 "IBM Plex Sans",
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Noto Sans",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.6rem);
+  font-weight: 650;
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 5;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: #fff;
+  color: #0a0e13;
+}
+
+.skip:focus {
+  top: 1rem;
+  color: #0a0e13;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.7rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #0a0e13;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  background: #dbe8f8;
+  color: #0a0e13;
+}
+
+/* Hero: a real view from the app fills the screen, and the text stands under the arch. */
+.hero {
+  position: relative;
+  display: grid;
+  min-height: min(100svh, 860px);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero > picture {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.hero > picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, transparent 62%, var(--ground) 100%),
+    radial-gradient(ellipse 70% 42% at 50% 66%, rgb(9 22 48 / 0.66), rgb(9 22 48 / 0) 100%);
+}
+
+.hero-text {
+  align-self: end;
+  justify-self: center;
+  max-width: 40rem;
+  padding: 0 var(--gutter) clamp(4.5rem, 13vh, 8rem);
+  text-align: center;
+}
+
+.hero-text .icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1rem;
+  border-radius: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(3.2rem, 2.2rem + 5vw, 5.4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.hero .lead {
+  margin: 1rem 0 1.7rem;
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.hero .where {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.split {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.copy {
+  max-width: 34rem;
+}
+
+.copy p,
+.copy ul {
+  margin-top: 1rem;
+  color: var(--soft);
+}
+
+.copy ul {
+  padding-left: 1.1rem;
+}
+
+.copy li + li {
+  margin-top: 0.4rem;
+}
+
+.copy strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.note {
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+.widgets + .note {
+  margin-top: 0.75rem;
+}
+
+/* Screenshots */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+  max-width: 600px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.shots.one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 300px;
+}
+
+.shot img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: clamp(16px, 3.4vw, 28px);
+}
+
+figcaption {
+  margin-top: 0.75rem;
+  color: var(--soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Down through the evening: the page gets darker as it goes. */
+.dusk {
+  background: linear-gradient(to bottom, var(--ground), #2a2131 45%, #3b2430 70%, var(--night));
+}
+
+.night {
+  background: var(--night);
+}
+
+.chart {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.chart .lines {
+  fill: none;
+  stroke: #7f9cc4;
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.chart .stars {
+  fill: #fff;
+}
+
+.chart text {
+  fill: #c7d5ea;
+  font-size: 15px;
+}
+
+.chart .title {
+  fill: #93a9cb;
+  font-size: 17px;
+}
+
+.after-night {
+  background: linear-gradient(to bottom, var(--night), var(--ground) 30%);
+}
+
+.widgets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: clamp(0.7rem, 1.6vw, 1.1rem);
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.widgets img {
+  width: 100%;
+  border-radius: 16%;
+}
+
+.widget-block {
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
+
+.film video {
+  width: 100%;
+  margin-top: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #000;
+}
+
+.credits {
+  display: grid;
+  gap: 0;
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.credits div {
+  display: grid;
+  gap: 0.1rem 2rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.credits dt {
+  font-weight: 600;
+}
+
+.credits dd {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.soon {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  text-align: center;
+}
+
+.soon p {
+  margin: 0.8rem auto 1.8rem;
+  max-width: 32rem;
+  color: var(--soft);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 1.6rem 2.2rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.8rem;
+  align-items: center;
+}
+
+footer p {
+  flex: 1 1 14rem;
+}
+
+footer a,
+.bar a {
+  display: inline-block;
+  padding-block: 0.45rem;
+}
+
+/* Privacy and support */
+.bar {
+  border-bottom: 1px solid var(--line);
+}
+
+.bar .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 0.7rem;
+}
+
+.bar .home {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.bar .home img {
+  border-radius: 8px;
+}
+
+.page {
+  max-width: 46rem;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.page h1 {
+  font-size: clamp(2.1rem, 1.7rem + 2vw, 3rem);
+  font-weight: 700;
+}
+
+.page h2 {
+  margin-top: 2.8rem;
+  font-size: 1.45rem;
+}
+
+.page h3 {
+  margin-top: 2rem;
+}
+
+.page p,
+.page ul {
+  margin-top: 0.8rem;
+  color: #d3d9e2;
+}
+
+.page ul {
+  padding-left: 1.2rem;
+}
+
+.page li + li {
+  margin-top: 0.55rem;
+}
+
+.page .date {
+  color: var(--soft);
+}
+
+@media (min-width: 820px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
+  .split.flip {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .split.flip .copy {
+    order: 2;
+  }
+
+  .credits div {
+    grid-template-columns: 15rem 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button {
+    transition: none;
+  }
+}
