@@ -188,9 +188,15 @@ a:hover {
 
 /* Hero: a phone standing in a landscape, under whichever sky is chosen. */
 .hero {
+  /* How far the sky picker lifts the phone, and the scenery with it */
+  --lift: 118px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+}
+
+.hero:has(.picker[hidden]) {
+  --lift: 0px;
 }
 
 .tint {
@@ -291,11 +297,16 @@ a:hover {
   font-size: 0.95rem;
 }
 
-/* The sky picker: one pill of five skies and pause, the current name under it. */
+/* The sky picker, under the phone: five skies and pause, the current name below them. */
 .picker {
   --cell: 48px;
   width: max-content;
-  margin-top: 2rem;
+  height: 78px;
+  margin-top: calc(var(--lift) - 78px - 16px);
+  margin-bottom: 16px;
+  padding: 4px;
+  border-radius: 28px;
+  background: #fff;
 }
 
 .picker[hidden] {
@@ -306,9 +317,6 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.65);
 }
 
 .skies button {
@@ -325,7 +333,7 @@ a:hover {
 }
 
 .skies button:hover {
-  background: rgb(255 255 255 / 0.8);
+  background: rgb(10 35 66 / 0.07);
 }
 
 .skies button[aria-pressed="true"] {
@@ -351,7 +359,7 @@ a:hover {
 }
 
 .sky-name {
-  margin-top: 0.4rem;
+  margin-top: 2px;
   text-align: center;
   font-size: 0.9rem;
   font-weight: 600;
@@ -379,7 +387,7 @@ a:hover {
 .art {
   position: absolute;
   left: 50%;
-  bottom: 95px;
+  bottom: calc(95px + var(--lift));
   z-index: -2;
   width: calc(var(--w) * var(--spread, 3.05));
   max-width: none;
@@ -392,7 +400,7 @@ a:hover {
 }
 
 .art-lightning {
-  bottom: 190px;
+  bottom: calc(190px + var(--lift));
 }
 
 /* The two suns sit by the top right corner of the phone, whatever its size. */
@@ -546,7 +554,7 @@ a:hover {
   inset: auto 0 0;
   z-index: -1;
   width: 100%;
-  height: 200px;
+  height: calc(200px + var(--lift) * 0.6);
 }
 
 .hills .far {
@@ -1239,7 +1247,6 @@ footer a,
 
   .hero .lead,
   .where,
-  .picker,
   .copy,
   .chart,
   .answers {
@@ -1290,6 +1297,7 @@ footer a,
   .stage {
     --w: 240px;
     --spread: 2.3;
+    margin-top: 2rem;
   }
 
   .art.sunny {

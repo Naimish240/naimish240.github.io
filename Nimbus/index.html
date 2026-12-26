@@ -47,18 +47,6 @@
           <p class="lead">Nimbus turns the real forecast into a 3D sky you can fly around and stand in, over any place on Earth.</p>
           <a class="button" href="https://nimbus.wayhike.com">Open Nimbus</a>
           <p class="where">Free in your browser. Android and iPhone apps are on the way.</p>
-          <div class="picker" hidden>
-            <div class="skies" role="group" aria-label="Change the sky">
-              <button type="button" data-scene="clear" aria-label="Clear skies" aria-pressed="true"><svg aria-hidden="true"><use href="#i-clear" /></svg></button>
-              <button type="button" data-scene="fog" aria-label="Fog" aria-pressed="false"><svg aria-hidden="true"><use href="#i-fog" /></svg></button>
-              <button type="button" data-scene="rainbow" aria-label="Rainbow" aria-pressed="false"><svg aria-hidden="true"><use href="#i-rainbow" /></svg></button>
-              <button type="button" data-scene="lightning" aria-label="Lightning" aria-pressed="false"><svg aria-hidden="true"><use href="#i-storm" /></svg></button>
-              <button type="button" data-scene="sunrise" aria-label="Sunrise" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sunrise" /></svg></button>
-              <span class="divider" aria-hidden="true"></span>
-              <button type="button" class="play" aria-label="Pause changing skies"><svg aria-hidden="true"><use href="#i-pause" /></svg></button>
-            </div>
-            <p class="sky-name" aria-hidden="true">Clear skies</p>
-          </div>
         </div>
 
         <div class="stage">
@@ -89,6 +77,18 @@
             <img data-scene="rainbow" src="assets/rainbow.webp" srcset="assets/rainbow-480.webp 480w, assets/rainbow.webp 720w" sizes="270px" width="720" height="1440" alt="Nimbus looking north-east at a double rainbow above a layer of cloud" />
             <img data-scene="lightning" src="assets/lightning.webp" srcset="assets/lightning-480.webp 480w, assets/lightning.webp 720w" sizes="270px" width="720" height="1440" alt="Nimbus showing a branching lightning bolt reaching farmland, with green wind arrows around it" />
             <img data-scene="sunrise" src="assets/sunrise.webp" srcset="assets/sunrise-480.webp 480w, assets/sunrise.webp 720w" sizes="270px" width="720" height="1440" alt="Nimbus showing a yellow and red band of sunrise along a dark horizon, with the sun marked" />
+          </div>
+          <div class="picker" hidden>
+            <div class="skies" role="group" aria-label="Change the sky">
+              <button type="button" data-scene="clear" aria-label="Clear skies" aria-pressed="true"><svg aria-hidden="true"><use href="#i-clear" /></svg></button>
+              <button type="button" data-scene="fog" aria-label="Fog" aria-pressed="false"><svg aria-hidden="true"><use href="#i-fog" /></svg></button>
+              <button type="button" data-scene="rainbow" aria-label="Rainbow" aria-pressed="false"><svg aria-hidden="true"><use href="#i-rainbow" /></svg></button>
+              <button type="button" data-scene="lightning" aria-label="Lightning" aria-pressed="false"><svg aria-hidden="true"><use href="#i-storm" /></svg></button>
+              <button type="button" data-scene="sunrise" aria-label="Sunrise" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sunrise" /></svg></button>
+              <span class="divider" aria-hidden="true"></span>
+              <button type="button" class="play" aria-label="Pause changing skies"><svg aria-hidden="true"><use href="#i-pause" /></svg></button>
+            </div>
+            <p class="sky-name" aria-hidden="true">Clear skies</p>
           </div>
         </div>
       </div>
