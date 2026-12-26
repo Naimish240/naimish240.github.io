@@ -6,7 +6,7 @@
     <title>Nimbus: 3D weather and sky</title>
     <meta name="description" content="Nimbus is a free weather app that turns the real forecast into a 3D sky: clouds, rain, wind, lightning and rainbows, over any place on Earth." />
     <link rel="canonical" href="https://naimish.cc/Nimbus/" />
-    <meta name="theme-color" content="#0a0e13" />
+    <meta name="theme-color" content="#b9dcf6" />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/icon-192.png" />
     <meta property="og:type" content="website" />
@@ -19,157 +19,236 @@
     <meta property="og:image:height" content="500" />
     <meta property="og:image:alt" content="Nimbus: a rainbow over a sea of cloud" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="hero">
-      <picture>
-        <source media="(max-width: 700px)" srcset="assets/hero-tall.webp" width="900" height="1225" />
-        <img src="assets/hero-wide.webp" width="1920" height="1535" fetchpriority="high" alt="A double rainbow over a sea of cloud near Kilimanjaro, seen in Nimbus" />
-      </picture>
-      <div class="hero-text">
-        <img class="icon" src="assets/icon-192.png" width="84" height="84" alt="" />
-        <h1>Nimbus</h1>
-        <p class="lead">A free weather app that turns the real forecast into a 3D sky you can fly around and stand in.</p>
-        <a class="button" href="https://nimbus.wayhike.com">Open Nimbus</a>
-        <p class="where">Runs in your browser. Android and iPhone apps are on the way.</p>
+    <div class="hero" id="top" data-scene="clear">
+      <div class="tint tint-clear" aria-hidden="true"></div>
+      <div class="tint tint-fog" aria-hidden="true"></div>
+      <div class="tint tint-rainbow" aria-hidden="true"></div>
+      <div class="tint tint-lightning" aria-hidden="true"></div>
+      <div class="tint tint-sunrise" aria-hidden="true"></div>
+      <header class="nav wrap">
+        <a class="home" href="./"><img src="assets/icon-192.png" width="40" height="40" alt="" />Nimbus</a>
+        <nav aria-label="On this page">
+          <a href="#sky">3D sky</a>
+          <a href="#stand">Stand here</a>
+          <a href="#alerts">Alerts</a>
+          <a href="#questions">Questions</a>
+        </nav>
+        <a class="button ghost" href="https://nimbus.wayhike.com">Open Nimbus</a>
+      </header>
+
+      <div class="hero-grid wrap">
+        <div class="hero-text">
+          <h1>See tomorrow’s sky <em>before it happens</em></h1>
+          <p class="lead">Nimbus turns the real forecast into a 3D sky you can fly around and stand in, over any place on Earth.</p>
+          <a class="button" href="https://nimbus.wayhike.com">Open Nimbus</a>
+          <p class="where">Free in your browser. Android and iPhone apps are on the way.</p>
+          <div class="picker" hidden>
+            <div class="skies" role="group" aria-label="Change the sky">
+              <button type="button" data-scene="clear" aria-label="Clear skies" aria-pressed="true"><svg aria-hidden="true"><use href="#i-clear" /></svg></button>
+              <button type="button" data-scene="fog" aria-label="Fog" aria-pressed="false"><svg aria-hidden="true"><use href="#i-fog" /></svg></button>
+              <button type="button" data-scene="rainbow" aria-label="Rainbow" aria-pressed="false"><svg aria-hidden="true"><use href="#i-rainbow" /></svg></button>
+              <button type="button" data-scene="lightning" aria-label="Lightning" aria-pressed="false"><svg aria-hidden="true"><use href="#i-storm" /></svg></button>
+              <button type="button" data-scene="sunrise" aria-label="Sunrise" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sunrise" /></svg></button>
+              <span class="divider" aria-hidden="true"></span>
+              <button type="button" class="play" aria-label="Pause changing skies"><svg aria-hidden="true"><use href="#i-pause" /></svg></button>
+            </div>
+            <p class="sky-name" aria-hidden="true">Clear skies</p>
+          </div>
+        </div>
+
+        <div class="stage">
+          <svg class="art sunny art-clear" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="200" fill="#fff" opacity=".18"/><circle cx="200" cy="200" r="148" fill="#fff" opacity=".28"/><circle cx="200" cy="200" r="104" fill="#ffe08a" opacity=".65"/><circle cx="200" cy="200" r="68" fill="#ffc247"/>
+          </svg>
+          <svg class="art sunny art-mist" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="180" fill="#fff" opacity=".2"/><circle cx="200" cy="200" r="126" fill="#fff" opacity=".3"/><circle cx="200" cy="200" r="72" fill="#fbf0d4"/>
+          </svg>
+          <svg class="art art-fog" viewBox="0 0 1000 520" aria-hidden="true">
+            <g class="mist" fill="#fff"><rect x="120" y="150" width="360" height="38" rx="19" opacity=".65"/><rect x="560" y="212" width="330" height="34" rx="17" opacity=".55"/><rect x="200" y="268" width="270" height="30" rx="15" opacity=".5"/></g>
+            <g class="mist back" fill="#fff"><rect x="80" y="330" width="420" height="46" rx="23" opacity=".75"/><rect x="520" y="310" width="380" height="42" rx="21" opacity=".65"/><rect x="330" y="400" width="520" height="50" rx="25" opacity=".8"/></g>
+          </svg>
+          <svg class="art art-rainbow" viewBox="0 0 1000 520" aria-hidden="true"><g fill="none"><circle cx="500" cy="520" r="480" stroke="#ee5a52" stroke-width="22.6"/><circle cx="500" cy="520" r="458" stroke="#f5a035" stroke-width="22.6"/><circle cx="500" cy="520" r="436" stroke="#fbd27e" stroke-width="22.6"/><circle cx="500" cy="520" r="414" stroke="#9ccb62" stroke-width="22.6"/><circle cx="500" cy="520" r="392" stroke="#8dbdf0" stroke-width="22.6"/><circle cx="500" cy="520" r="370" stroke="#7f76dc" stroke-width="22.6"/></g></svg>
+          <svg class="art art-lightning" viewBox="0 0 1000 520" aria-hidden="true">
+            <g stroke="#6fa3dc" stroke-width="7" stroke-linecap="round"><path d="M150 330l-14 62"/><path d="M205 365l-14 62"/><path d="M262 335l-14 62"/><path d="M318 370l-14 62"/><path d="M690 335l-14 62"/><path d="M745 368l-14 62"/><path d="M800 332l-14 62"/><path d="M850 372l-14 62"/></g>
+            <path class="bolt" d="M232 285h74l-34 78h48L196 520l32-112h-46z" fill="#ffb84d"/>
+            <path class="bolt late" d="M806 290h56l-26 60h38l-96 122 24-86h-34z" fill="#ffd894"/>
+            <g fill="#66658a"><circle cx="205" cy="222" r="88"/><circle cx="350" cy="150" r="128"/><circle cx="545" cy="140" r="140"/><circle cx="715" cy="180" r="106"/><circle cx="822" cy="240" r="70"/><path d="M205 160h617v150H205z"/></g>
+          </svg>
+          <svg class="art art-sunrise" viewBox="0 0 1000 520" aria-hidden="true">
+            <circle cx="500" cy="400" r="395" fill="#ffd98f" opacity=".45"/><circle cx="500" cy="400" r="325" fill="#ffc760" opacity=".6"/><circle cx="500" cy="400" r="255" fill="#fff0cf"/>
+            <g stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".85"><path d="M60 190h190M130 240h230M700 130h200M650 180h130"/></g>
+          </svg>
+          <div class="phone hero-phone">
+            <img class="on" data-scene="clear" src="assets/clear.webp" srcset="assets/clear-480.webp 480w, assets/clear.webp 720w" sizes="270px" width="720" height="1440" fetchpriority="high" alt="Nimbus showing a clear blue sky over fields and towns in western India" />
+            <img data-scene="fog" src="assets/fog.webp" srcset="assets/fog-480.webp 480w, assets/fog.webp 720w" sizes="270px" width="720" height="1440" alt="Nimbus showing fog over mountain ridges, the far ones fading into grey" />
+            <img data-scene="rainbow" src="assets/rainbow.webp" srcset="assets/rainbow-480.webp 480w, assets/rainbow.webp 720w" sizes="270px" width="720" height="1440" alt="Nimbus looking north-east at a double rainbow above a layer of cloud" />
+            <img data-scene="lightning" src="assets/lightning.webp" srcset="assets/lightning-480.webp 480w, assets/lightning.webp 720w" sizes="270px" width="720" height="1440" alt="Nimbus showing a branching lightning bolt reaching farmland, with green wind arrows around it" />
+            <img data-scene="sunrise" src="assets/sunrise.webp" srcset="assets/sunrise-480.webp 480w, assets/sunrise.webp 720w" sizes="270px" width="720" height="1440" alt="Nimbus showing a yellow and red band of sunrise along a dark horizon, with the sun marked" />
+          </div>
+        </div>
       </div>
-    </header>
+
+      <svg class="cloud c1" viewBox="0 0 300 130" aria-hidden="true"><use href="#cloud" /></svg>
+      <svg class="cloud c2" viewBox="0 0 300 130" aria-hidden="true"><use href="#cloud" /></svg>
+      <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path class="far" d="M0 90C240 20 430 30 680 80S1180 20 1440 60V220H0z"/>
+        <path class="near" d="M0 130c300-70 520 30 800 0s420-60 640-10v100H0z"/>
+      </svg>
+      <svg class="fogbank" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="mist" fill="#eef2f6"><rect x="150" y="58" width="430" height="34" rx="17" opacity=".75"/><rect x="660" y="34" width="330" height="30" rx="15" opacity=".6"/><rect x="1060" y="80" width="360" height="36" rx="18" opacity=".7"/></g>
+        <g class="mist back" fill="#eef2f6"><rect x="-40" y="120" width="520" height="42" rx="21" opacity=".8"/><rect x="560" y="104" width="420" height="38" rx="19" opacity=".65"/><rect x="900" y="146" width="560" height="44" rx="22" opacity=".8"/></g>
+      </svg>
+      <div class="cloudsea" aria-hidden="true"></div>
+    </div>
 
     <main id="main">
-      <section class="section">
-        <div class="wrap split">
-          <div class="copy">
-            <h2>Rainbows and lightning, in true 3D</h2>
-            <p><strong>Rainbows</strong> are worked out from the height of the sun and the rain in the forecast, then drawn where you would see them: opposite the sun, at the right size, with the fainter second bow when there is one.</p>
-            <p><strong>Lightning</strong> flashes inside the storms the forecast expects. Fly around the cloud and watch the bolts branch down to the ground below.</p>
-            <p>Around them are forecast clouds, rain and wind over real terrain. Add temperature or humidity, or slice through the air to see inside.</p>
-            <p class="note">Lightning here is a forecast, not live strike detection, so follow your local weather service for warnings.</p>
+      <section class="section" id="sky">
+        <div class="wrap">
+          <div class="center">
+            <h2>Rainbows and lightning, <em>in true 3D</em></h2>
+            <p>Forecast weather over real terrain. Fly around it, or slice through the air to see inside.</p>
           </div>
-          <div class="shots">
-            <figure class="shot">
-              <img src="assets/lightning.webp" srcset="assets/lightning-480.webp 480w, assets/lightning.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="A branching lightning bolt reaching farmland, with green wind arrows around it" />
-              <figcaption>A storm in the built-in 3D demo, with wind arrows.</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="assets/rainbow.webp" srcset="assets/rainbow-480.webp 480w, assets/rainbow.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="Looking north-east at a double rainbow above a layer of cloud, with a marker pointing left to the sun" />
-              <figcaption>A forecast rainbow near Kilimanjaro at 6 PM.</figcaption>
-            </figure>
+          <div class="cards">
+            <article class="card sky">
+              <svg aria-hidden="true"><use href="#i-rainbow" /></svg>
+              <h3>Rainbows where you would see them</h3>
+              <p>Worked out from the height of the sun and the rain in the forecast, then drawn opposite the sun, with the fainter second bow when there is one.</p>
+            </article>
+            <article class="card lilac">
+              <svg aria-hidden="true"><use href="#i-storm" /></svg>
+              <h3>Lightning inside the storm</h3>
+              <p>It flashes in the storms the forecast expects. Fly around the cloud and watch the bolts branch down to the ground.</p>
+            </article>
+            <div class="phone mid"><img src="assets/lightning.webp" srcset="assets/lightning-480.webp 480w, assets/lightning.webp 720w" sizes="(min-width: 960px) 290px, 260px" width="720" height="1440" loading="lazy" alt="Nimbus showing a branching lightning bolt reaching farmland, with green wind arrows around it" /></div>
+            <article class="card gold">
+              <svg aria-hidden="true"><use href="#i-sun" /></svg>
+              <h3>Sunsets coloured by the clouds</h3>
+              <p>Sunrises and sunsets take their colour from the clouds in the forecast. Move through the hours to see the light change.</p>
+            </article>
+            <article class="card mint">
+              <svg aria-hidden="true"><use href="#i-wind" /></svg>
+              <h3>Cloud, rain and wind in layers</h3>
+              <p>See each one in place over the land, then add temperature or humidity when you want more.</p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section dusk">
-        <div class="wrap split flip">
+      <section class="wrap" id="stand">
+        <div class="panel pink">
+          <svg class="isobars" viewBox="0 0 1100 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 470C200 330 330 610 560 440S900 120 1120 250M-20 400C190 250 350 540 550 370S880 40 1120 170M-20 330C180 170 370 470 540 300S860-40 1120 90M-20 540C210 410 310 680 570 510S920 200 1120 330"/></svg>
           <div class="copy">
-            <h2>Stand here, and look up</h2>
+            <h2>Stand here, <em>and look up</em></h2>
             <p>Pick any place, tap “Stand here”, and you are on the ground looking at its sky. Drag to look around, or let the view follow your phone as you turn.</p>
             <p>Markers show where the sun and moon are, how much of the moon is lit, and which way to face for a rainbow or a storm.</p>
-            <p>Move through the hours to see how the light will change. Sunrises and sunsets take their colour from the clouds in the forecast.</p>
           </div>
-          <div class="shots">
-            <figure class="shot">
-              <img src="assets/stand.webp" srcset="assets/stand-480.webp 480w, assets/stand.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="Snowy peaks of the Caucasus under streaked high cloud, with the sun low behind it" />
-              <figcaption>Late afternoon by Mount Elbrus.</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="assets/sunrise.webp" srcset="assets/sunrise-480.webp 480w, assets/sunrise.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="A yellow and red band of sunrise along a dark horizon, with the sun marked" />
-              <figcaption>Sunrise near the Andes, 7 AM.</figcaption>
-            </figure>
-          </div>
+          <figure class="duo">
+            <div><div class="phone front"><img src="assets/stand.webp" srcset="assets/stand-480.webp 480w, assets/stand.webp 720w" sizes="280px" width="720" height="1440" loading="lazy" alt="Snowy peaks of the Caucasus under streaked high cloud, with the sun low behind it" /></div><div class="phone back"><img src="assets/rainbow.webp" srcset="assets/rainbow-480.webp 480w, assets/rainbow.webp 720w" sizes="280px" width="720" height="1440" loading="lazy" alt="A double rainbow above a layer of cloud, with a marker pointing left to the sun" /></div></div>
+            <figcaption>Late afternoon by Mount Elbrus, and a forecast rainbow near Kilimanjaro at 6 PM.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section class="section night">
-        <div class="wrap split">
-          <div class="copy">
-            <h2>After dark, a star chart</h2>
-            <p>At night the same view shows the bright stars and the constellations people know, in their places for that spot and hour.</p>
-            <p>The forecast decides what you can see. Cloud and fog hide the stars behind them, and moonlight and twilight wash out the faint ones.</p>
-          </div>
+      <section class="wrap">
+        <div class="panel night">
           <figure>
-            <svg class="chart" viewBox="100 -20 590 550" role="img" aria-label="Orion and Taurus, with Betelgeuse, Rigel, Aldebaran and the Pleiades named">
+            <svg class="chart" viewBox="68 -20 622 550" role="img" aria-label="Orion and Taurus, with Betelgeuse, Rigel, Aldebaran and the Pleiades named">
               <g class="lines"><polyline points="256,243 192,274 237,395 214,495 321,476 265,374 287,289 256,243"/><polyline points="192,274 287,289"/><polyline points="237,395 251,385 265,374"/><polyline points="250,99 439,156 489,165 459,120 285,3"/><polyline points="489,165 552,202"/></g><g class="stars"><circle cx="439" cy="156" r="4.0"/><circle cx="251" cy="385" r="3.2"/><circle cx="237" cy="395" r="3.1"/><circle cx="287" cy="289" r="3.2"/><circle cx="192" cy="274" r="4.3"/><circle cx="285" cy="3" r="3.2"/><circle cx="459" cy="120" r="1.6"/><circle cx="489" cy="165" r="1.6"/><circle cx="552" cy="202" r="1.6"/><circle cx="256" cy="243" r="1.6"/><circle cx="265" cy="374" r="2.7"/><circle cx="580" cy="45" r="2.1"/><circle cx="321" cy="476" r="4.7"/><circle cx="214" cy="495" r="2.8"/><circle cx="250" cy="99" r="2.0"/></g><g class="names"><text x="440" y="182" text-anchor="middle">Aldebaran</text><text x="181" y="279" text-anchor="end">Betelgeuse</text><text x="590" y="49">Pleiades</text><text x="331" y="480">Rigel</text></g>
               <text class="title" x="335" y="395">Orion</text><text class="title" x="390" y="75">Taurus</text>
             </svg>
             <figcaption>Orion and Taurus, drawn from the app’s own star list.</figcaption>
           </figure>
+          <div class="copy">
+            <h2>After dark, <em>a star chart</em></h2>
+            <p>At night the same view shows the bright stars and the constellations people know, in their places for that spot and hour.</p>
+            <p>The forecast decides what you can see. Cloud and fog hide the stars behind them, and moonlight and twilight wash out the faint ones.</p>
+          </div>
         </div>
       </section>
 
-      <section class="section after-night">
-        <div class="wrap">
-          <div class="split flip">
-            <div class="copy">
-              <h2>Know when to look up</h2>
-              <p>Save your favourite places and the phone app will tell you when the forecast has something worth seeing:</p>
-              <ul>
-                <li>rainbows, storms and vivid sunsets, about 30 minutes ahead</li>
-                <li>vivid sunrises, valley fog and seas of cloud, the evening before</li>
-                <li>clear nights for stargazing, before it gets dark</li>
-              </ul>
-              <p>Choose the kinds you care about and set quiet hours. Alerts work where a <a href="support.html#no-alerts">detailed local forecast</a> is available.</p>
-            </div>
-            <div class="shots one">
-              <figure class="shot">
-              <img src="assets/alerts.webp" srcset="assets/alerts-480.webp 480w, assets/alerts.webp 720w" sizes="300px" width="720" height="1440" loading="lazy" alt="The Places and Sky Alerts settings, with three saved places, a switch for each kind of alert, and quiet hours" />
-              <figcaption>Sky alerts, with example places.</figcaption>
-            </figure>
-            </div>
-          </div>
-          <div class="widget-block">
-            <div class="copy">
-              <h2>Horizon, a widget for Android</h2>
-              <p>Your next rainbow, storm, vivid sky or starry night on the home screen, with the time and the way to face.</p>
-            </div>
-            <ul class="widgets">
-            <li><img src="assets/widget-rainbow.webp" width="360" height="360" loading="lazy" alt="Rainbow chance at 4:40 PM, look north-east" /></li>
-            <li><img src="assets/widget-storm.webp" width="360" height="360" loading="lazy" alt="Storms likely from 11:58 PM to 2 AM, to the north-west" /></li>
-            <li><img src="assets/widget-stars.webp" width="360" height="360" loading="lazy" alt="Clear stars from 11:58 PM to 3:19 AM, moon 12% lit" /></li>
-            <li><img src="assets/widget-sunset.webp" width="360" height="360" loading="lazy" alt="Pink sunset at 5:27 PM, look south-west" /></li>
-            <li><img src="assets/widget-sunrise.webp" width="360" height="360" loading="lazy" alt="Pink and golden sunrise on Thursday at 7:08 AM, look south-east" /></li>
-            <li><img src="assets/widget-cloudsea.webp" width="360" height="360" loading="lazy" alt="Sea of clouds likely at 7:15 AM, look below you" /></li>
+      <section class="section" id="alerts">
+        <div class="wrap split">
+          <figure class="blob">
+            <div class="phone "><img src="assets/alerts.webp" srcset="assets/alerts-480.webp 480w, assets/alerts.webp 720w" sizes="280px" width="720" height="1440" loading="lazy" alt="The Places and Sky Alerts settings, with three saved places, a switch for each kind of alert, and quiet hours" /></div>
+            <figcaption>Sky alerts, with example places.</figcaption>
+          </figure>
+          <div class="copy">
+            <h2>Know when <em>to look up</em></h2>
+            <p>Save your favourite places and the phone app will tell you when the forecast has something worth seeing.</p>
+            <ul class="when">
+              <li class="sky"><svg aria-hidden="true"><use href="#i-rainbow" /></svg><div><strong>About 30 minutes ahead</strong>Rainbows, storms and vivid sunsets</div></li>
+              <li class="gold"><svg aria-hidden="true"><use href="#i-sun" /></svg><div><strong>The evening before</strong>Vivid sunrises, valley fog and seas of cloud</div></li>
+              <li class="lilac"><svg aria-hidden="true"><use href="#i-moon" /></svg><div><strong>Before it gets dark</strong>Clear nights for stargazing</div></li>
             </ul>
-            <p class="note">Example cards.</p>
+            <p>Choose the kinds you care about and set quiet hours. Alerts work where a <a href="support.html#no-alerts">detailed local forecast</a> is available.</p>
           </div>
         </div>
+      </section>
+
+      <section class="horizon">
+        <div class="wrap center">
+          <h2>Horizon, <em>a widget for Android</em></h2>
+          <p>Your next rainbow, storm, vivid sky or starry night on the home screen, with the time and the way to face.</p>
+        </div>
+        <div class="deck">
+          <ul class="widgets" id="cards" tabindex="0" aria-label="Example Horizon cards">
+            <li><img src="assets/widget-stars.webp" width="360" height="360" loading="lazy" alt="Clear stars from 11:58 PM to 3:19 AM, moon 12% lit" /></li>
+            <li><img src="assets/widget-sunrise.webp" width="360" height="360" loading="lazy" alt="Pink and golden sunrise on Thursday at 7:08 AM, look south-east" /></li>
+            <li><img src="assets/widget-rainbow.webp" width="360" height="360" loading="lazy" alt="Rainbow chance at 4:40 PM, look north-east" /></li>
+            <li><img src="assets/widget-storm.webp" width="360" height="360" loading="lazy" alt="Storms likely from 11:58 PM to 2 AM, to the north-west" /></li>
+            <li><img src="assets/widget-sunset.webp" width="360" height="360" loading="lazy" alt="Pink sunset at 5:27 PM, look south-west" /></li>
+            <li><img src="assets/widget-cloudsea.webp" width="360" height="360" loading="lazy" alt="Sea of clouds likely at 7:15 AM, look below you" /></li>
+          </ul>
+          <div class="controls" hidden>
+            <button type="button" class="round prev" aria-label="Previous card" aria-controls="cards"><svg aria-hidden="true"><use href="#i-back" /></svg></button>
+            <button type="button" class="round play" aria-label="Pause moving cards" aria-controls="cards"><svg aria-hidden="true"><use href="#i-pause" /></svg></button>
+            <button type="button" class="round next" aria-label="Next card" aria-controls="cards"><svg aria-hidden="true"><use href="#i-next" /></svg></button>
+          </div>
+        </div>
+        <p class="note">Example cards.</p>
       </section>
 
       <section class="section">
-        <div class="wrap split">
+        <div class="wrap split flip">
           <div class="copy">
-            <h2>The everyday forecast, too</h2>
+            <h2>The everyday <em>forecast, too</em></h2>
             <p>Hour-by-hour temperature, rain, wind, cloud and visibility for any point on the map.</p>
             <p>Tap the map for the whole column of air above it, from the soil to the stratosphere, and compare the GFS and IFS models.</p>
             <p>Nimbus is free, with no ads, no payments and no account. Your saved places stay on your device.</p>
           </div>
-          <div class="shots">
-            <figure class="shot">
-              <img src="assets/forecast.webp" srcset="assets/forecast-480.webp 480w, assets/forecast.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="Forecast panel showing 19 degrees and rain, with hourly and daily forecasts, wind and humidity" />
-              <figcaption>The forecast for a saved place.</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="assets/profile.webp" srcset="assets/profile-480.webp 480w, assets/profile.webp 720w" sizes="(min-width: 820px) 280px, 44vw" width="720" height="1440" loading="lazy" alt="Chart of temperature against height, from the soil up to about 50 kilometres" />
-              <figcaption>Temperature with height above one point.</figcaption>
-            </figure>
+          <figure class="duo">
+            <div><div class="phone front"><img src="assets/forecast.webp" srcset="assets/forecast-480.webp 480w, assets/forecast.webp 720w" sizes="280px" width="720" height="1440" loading="lazy" alt="Forecast panel showing 19 degrees and rain, with hourly and daily forecasts, wind and humidity" /></div><div class="phone back"><img src="assets/profile.webp" srcset="assets/profile-480.webp 480w, assets/profile.webp 720w" sizes="280px" width="720" height="1440" loading="lazy" alt="Chart of temperature against height, from the soil up to about 50 kilometres" /></div></div>
+            <figcaption>The forecast for a saved place, and temperature with height above one point.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap film">
+        <h2>See it move</h2>
+        <video controls muted playsinline preload="none" poster="assets/video-poster.webp" width="1280" height="720" aria-label="A 19-second silent tour of Nimbus: a rainbow, a sunrise, a storm in the 3D demo, the forecast and sky alerts">
+          <source src="assets/nimbus.mp4" type="video/mp4" />
+          <a href="assets/nimbus.mp4">Watch the video</a>
+        </video>
+      </section>
+
+      <section class="section" id="questions">
+        <div class="wrap faq">
+          <div class="copy">
+            <h2>Your questions, <em>answered</em></h2>
+            <p>There is more on the <a href="support.html">support page</a>.</p>
           </div>
-        </div>
-      </section>
-
-      <section class="section film">
-        <div class="wrap">
-          <h2>See it move</h2>
-          <video controls muted playsinline preload="none" poster="assets/video-poster.webp" width="1280" height="720" aria-label="A 19-second silent tour of Nimbus: a rainbow, a sunrise, a storm in the 3D demo, the forecast and sky alerts">
-            <source src="assets/nimbus.mp4" type="video/mp4" />
-            <a href="assets/nimbus.mp4">Watch the video</a>
-          </video>
-        </div>
-      </section>
-
-      <section class="section" id="credits">
-        <div class="wrap">
-          <h2>Data and credits</h2>
+          <div class="answers">
+            <details open><summary>Is the lightning live?</summary><p>No. It shows where the forecast expects storms, not strikes that have happened. Follow your local weather service for warnings.</p></details>
+            <details><summary>What does it cost?</summary><p>Nothing. There are no ads, no payments and no account.</p></details>
+            <details><summary>When can I get the phone app?</summary><p>Android and iPhone apps are on the way. Until then, Nimbus works in your browser.</p></details>
+            <details><summary>Will I get alerts for my place?</summary><p>Alerts come from the phone app, and need a detailed local forecast that covers the place. These cover limited areas. The 3D sky and the ordinary forecast work everywhere.</p></details>
+            <details><summary>What does Nimbus know about me?</summary><p>Very little. Your saved places and settings stay on your device, and the server is told which place to forecast. The <a href="privacy.html">privacy policy</a> lists it all.</p></details>
+            <details id="credits"><summary>Where do the maps and forecasts come from?</summary>
           <dl class="credits">
             <div><dt>Global forecasts</dt><dd><a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast">NOAA / NCEP Global Forecast System</a> (GFS 0.25°) and <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF open data</a> (IFS 0.4°)</dd></div>
             <div><dt>Detailed local forecasts</dt><dd>Run with the <a href="https://www.mmm.ucar.edu/models/wrf">Weather Research and Forecasting model</a> (WRF)</dd></div>
@@ -178,24 +257,222 @@
             <div><dt>Terrain and roads</dt><dd><a href="https://www.esri.com">Esri</a> World Elevation 3D Terrain and World Transportation (Esri, Garmin, HERE, © OpenStreetMap contributors)</dd></div>
             <div><dt>Map</dt><dd>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></dd></div>
           </dl>
+            </details>
+          </div>
         </div>
       </section>
 
-      <section class="soon">
-        <div class="wrap">
-          <h2>See what tomorrow’s sky looks like</h2>
-          <p>Nimbus works in the browser today. Android and iPhone apps are on the way.</p>
-          <a class="button" href="https://nimbus.wayhike.com">Open Nimbus</a>
+      <section class="wrap">
+        <div class="panel closing">
+          <svg class="closing-sun" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="300" fill="#fff" opacity=".2"/><circle cx="300" cy="300" r="235" fill="#fff" opacity=".28"/><circle cx="300" cy="300" r="170" fill="#fff0cf"/></svg>
+          <div class="copy">
+            <h2>What will your sky <em>look like tomorrow?</em></h2>
+            <a class="button" href="https://nimbus.wayhike.com">Open Nimbus</a>
+          </div>
+          <div class="phone peek"><img src="assets/sunrise.webp" srcset="assets/sunrise-480.webp 480w, assets/sunrise.webp 720w" sizes="280px" width="720" height="1440" loading="lazy" alt="Nimbus showing a yellow and red band of sunrise along a dark horizon, with the sun marked" /></div>
         </div>
       </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p>Nimbus, by Naimish</p>
+        <p>Nimbus by <a href="https://wayhike.com/">WayHike Technologies</a></p>
+        <a href="index.html#credits">Data and credits</a>
         <a href="privacy.html">Privacy policy</a>
         <a href="support.html">Support</a>
       </div>
     </footer>
+
+    <a class="totop" href="#top"><svg aria-hidden="true"><use href="#i-up" /></svg><span>Home</span></a>
+
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="cloud" viewBox="0 0 300 130"><g fill="currentColor"><circle cx="50" cy="84" r="46"/><circle cx="122" cy="62" r="62"/><circle cx="196" cy="72" r="50"/><circle cx="258" cy="94" r="36"/><path d="M50 60h208v70H50z"/></g></symbol>
+      <symbol id="i-rainbow" viewBox="0 0 64 64"><g fill="none" stroke-width="5"><path d="M6 50a26 26 0 0 1 52 0" stroke="#ee5a52"/><path d="M11 50a21 21 0 0 1 42 0" stroke="#f5a035"/><path d="M16 50a16 16 0 0 1 32 0" stroke="#7fb84a"/><path d="M21 50a11 11 0 0 1 22 0" stroke="#5a7fe0"/></g></symbol>
+      <symbol id="i-storm" viewBox="0 0 64 64"><path d="M30 34h14l-6 11h9L29 62l5-13h-8z" fill="#f29a1f"/><path d="M17 40a12 12 0 0 1-1-24 18 18 0 0 1 33-1 13 13 0 0 1 0 25z" fill="#66658a"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#ffc760" opacity=".55"/><circle cx="32" cy="32" r="16" fill="#f29a1f"/></symbol>
+      <symbol id="i-clear" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="#f29a1f"/><path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6" stroke="#f29a1f" stroke-width="5" stroke-linecap="round"/></symbol>
+      <symbol id="i-fog" viewBox="0 0 64 64"><path d="M12 18h32M20 28h36M8 38h32M46 38h10M18 48h34" fill="none" stroke="#5f7590" stroke-width="6" stroke-linecap="round"/></symbol>
+      <symbol id="i-sunrise" viewBox="0 0 64 64"><path d="M14 44a18 18 0 0 1 36 0z" fill="#f29a1f"/><path d="M32 10v8M10 22l6 6M54 22l-6 6M6 52h52" stroke="#f29a1f" stroke-width="5" stroke-linecap="round"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 64 64"><path d="M22 16v32M42 16v32" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 64 64"><path d="M22 14l28 18-28 18z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-back" viewBox="0 0 64 64"><path d="M39 14L21 32l18 18" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-next" viewBox="0 0 64 64"><path d="M25 14l18 18-18 18" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-up" viewBox="0 0 64 64"><path d="M32 52V14M16 28l16-16 16 16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 64 64"><path d="M40 8a25 25 0 1 0 16 36A22 22 0 0 1 40 8z" fill="#3d3480"/></symbol>
+      <symbol id="i-wind" viewBox="0 0 64 64"><path d="M6 24h32a8 8 0 1 0-8-8M6 34h44a8 8 0 1 1-8 8M6 44h20a7 7 0 1 1-7 7" fill="none" stroke="#14705a" stroke-width="5" stroke-linecap="round"/></symbol>
+    </svg>
+    <script>
+      const still = matchMedia('(prefers-reduced-motion: reduce)')
+
+      // Calls step() every `period` ms while the area is on screen and nobody is using it.
+      // The toggle pauses and plays it; hold() makes it wait longer after a choice.
+      const autoplay = ({ area, toggle, name, period, hold, step, restsInUse }) => {
+        let playing = !still.matches
+        let seen = false
+        let hovered = false
+        let heldUntil = 0
+        let timer
+        const busy = () => restsInUse && (hovered || [...area.querySelectorAll(':focus-visible')].some((e) => e !== toggle))
+        const run = () => {
+          clearTimeout(timer)
+          if (!playing || !seen || document.hidden || busy()) return
+          timer = setTimeout(() => {
+            step()
+            run()
+          }, Math.max(period, heldUntil - Date.now()))
+        }
+        const paint = () => {
+          toggle.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + name)
+          toggle.querySelector('use').setAttribute('href', playing ? '#i-pause' : '#i-play')
+          run()
+        }
+        toggle.addEventListener('click', () => {
+          playing = !playing
+          heldUntil = 0
+          paint()
+        })
+        still.addEventListener('change', () => {
+          playing = !still.matches
+          paint()
+        })
+        new IntersectionObserver(([e]) => {
+          seen = e.isIntersecting
+          run()
+        }).observe(area)
+        document.addEventListener('visibilitychange', run)
+        // A finger also "enters", and never clearly leaves, so only a mouse counts as hovering.
+        area.addEventListener('pointerenter', (e) => {
+          hovered = e.pointerType === 'mouse'
+          run()
+        })
+        area.addEventListener('pointerleave', () => {
+          hovered = false
+          run()
+        })
+        area.addEventListener('focusin', run)
+        area.addEventListener('focusout', () => setTimeout(run))
+        paint()
+        return {
+          hold() {
+            heldUntil = Date.now() + hold
+            run()
+          },
+        }
+      }
+
+      // The sky above the hero.
+      const hero = document.querySelector('.hero')
+      const picker = hero.querySelector('.picker')
+      const skies = hero.querySelector('.skies')
+      const skyName = hero.querySelector('.sky-name')
+      const choices = [...skies.querySelectorAll('[data-scene]')]
+      const shots = hero.querySelectorAll('.hero-phone img')
+      const show = (scene) => {
+        hero.dataset.scene = scene
+        for (const b of choices) {
+          const on = b.dataset.scene === scene
+          b.setAttribute('aria-pressed', on)
+          if (on) skyName.textContent = b.getAttribute('aria-label')
+        }
+        for (const i of shots) {
+          i.classList.toggle('on', i.dataset.scene === scene)
+          i.setAttribute('aria-hidden', i.dataset.scene !== scene)
+        }
+      }
+      picker.hidden = false
+      show('clear')
+      const sky = autoplay({
+        area: hero,
+        toggle: skies.querySelector('.play'),
+        name: 'changing skies',
+        period: 5000,
+        hold: 15000,
+        step: () => {
+          const at = choices.findIndex((b) => b.dataset.scene === hero.dataset.scene)
+          show(choices[(at + 1) % choices.length].dataset.scene)
+        },
+      })
+      for (const b of choices)
+        b.addEventListener('click', () => {
+          show(b.dataset.scene)
+          sky.hold()
+        })
+
+      // The Horizon cards: a scrolling row without script, a carousel with it.
+      const horizon = document.querySelector('.horizon')
+      const row = horizon.querySelector('.widgets')
+      const cards = [...row.children]
+      const controls = horizon.querySelector('.controls')
+      const wide = matchMedia('(min-width: 960px)')
+      let current = 2
+      const place = () => {
+        const n = cards.length
+        const reach = wide.matches ? 2 : 1
+        cards.forEach((card, i) => {
+          // Places from the middle card, from -2 to 3.
+          const at = ((i - current + n + 2) % n) - 2
+          // A card going round from one end to the other must not slide across the middle.
+          card.classList.toggle('jump', Math.abs(at - Number(card.dataset.at ?? at)) > 1)
+          card.dataset.at = at
+          card.setAttribute('aria-hidden', Math.abs(at) > reach)
+        })
+      }
+      const move = (by) => {
+        current = (current + by + cards.length) % cards.length
+        place()
+      }
+      horizon.classList.add('carousel')
+      row.removeAttribute('tabindex')
+      controls.hidden = false
+      for (const img of row.querySelectorAll('img')) {
+        img.loading = 'eager'
+        img.draggable = false
+      }
+      place()
+      wide.addEventListener('change', place)
+      const deck = autoplay({
+        area: horizon.querySelector('.deck'),
+        toggle: controls.querySelector('.play'),
+        name: 'moving cards',
+        period: 3500,
+        hold: 7000,
+        step: () => move(1),
+        restsInUse: true,
+      })
+      const choose = (by) => {
+        move(by)
+        deck.hold()
+      }
+      controls.querySelector('.prev').addEventListener('click', () => choose(-1))
+      controls.querySelector('.next').addEventListener('click', () => choose(1))
+      let from = null
+      let swiped = false
+      row.addEventListener('pointerdown', (e) => {
+        from = e.clientX
+        swiped = false
+      })
+      row.addEventListener('pointerup', (e) => {
+        const by = e.clientX - from
+        swiped = from !== null && Math.abs(by) > 40
+        from = null
+        if (swiped) choose(by < 0 ? 1 : -1)
+      })
+      row.addEventListener('pointercancel', () => (from = null))
+      row.addEventListener('click', (e) => {
+        const card = e.target.closest('li')
+        if (card && !swiped && card.dataset.at !== '0') choose(Number(card.dataset.at))
+      })
+
+      // The way back up appears once the hero has gone.
+      const totop = document.querySelector('.totop')
+      new IntersectionObserver(([e]) => totop.classList.toggle('show', !e.isIntersecting)).observe(hero)
+
+      // Links to the credits open the answer that holds them.
+      const openTarget = () => {
+        if (location.hash === '#credits') document.getElementById('credits').open = true
+      }
+      addEventListener('hashchange', openTarget)
+      openTarget()
+    </script>
   </body>
 </html>
