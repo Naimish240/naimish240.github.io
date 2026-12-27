@@ -851,6 +851,8 @@ figcaption {
   justify-content: center;
   grid-template-columns: var(--card);
   overflow: hidden;
+  /* Hidden still lets the browser scroll the row to a card outside it. */
+  overflow: clip;
   padding: 1.2rem 0 1.6rem;
   touch-action: pan-y pinch-zoom;
   user-select: none;
@@ -895,7 +897,8 @@ figcaption {
 
 .carousel .widgets li[data-at="-2"],
 .carousel .widgets li[data-at="2"],
-.carousel .widgets li[data-at="3"] {
+.carousel .widgets li[data-at="3"],
+.carousel .widgets li[data-at="4"] {
   --s: 0.52;
   opacity: 0;
   visibility: hidden;
@@ -906,7 +909,8 @@ figcaption {
 }
 
 .carousel .widgets li[data-at="2"],
-.carousel .widgets li[data-at="3"] {
+.carousel .widgets li[data-at="3"],
+.carousel .widgets li[data-at="4"] {
   --x: 1.45;
 }
 
